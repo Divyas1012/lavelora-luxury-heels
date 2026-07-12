@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LAVÉLORA | Luxury in Every Step</title>
+  <meta name="description" content="Discover handcrafted luxury heels designed for women who embrace elegance, confidence, and timeless beauty. Experience luxury in every step with LAVÉLORA.">
+  
+  <!-- Premium Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+  
+  <!-- Custom Styling -->
+  <link rel="stylesheet" href="css/style.css">
+  
+  <!-- Lucide Icons Library (Vector Icons) -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <!-- Sticky Luxury Navigation Bar -->
+  <header id="site-header" class="site-header">
+    <div class="header-container">
+      <!-- Logo -->
+      <a href="#home" class="logo">
+        <span class="logo-text">LAVÉLORA</span>
+      </a>
+
+      <!-- Desktop Navigation Menu -->
+      <nav class="main-nav">
+        <ul>
+          <li><a href="#home" class="nav-link active" id="nav-home">Home</a></li>
+          <li><a href="#shop" class="nav-link" id="nav-shop">Products</a></li>
+          <li><a href="#orders" class="nav-link" id="nav-orders">Orders</a></li>
+          <li><a href="#about" class="nav-link" id="nav-about">About Us</a></li>
+          <li><a href="#contact" class="nav-link" id="nav-contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <!-- Navigation Icons & Actions -->
+      <div class="nav-actions">
+        <!-- Search bar toggle -->
+        <button id="search-toggle-btn" class="nav-icon-btn" aria-label="Toggle Search">
+          <i data-lucide="search"></i>
+        </button>
+
+        <!-- Wishlist link/toggle -->
+        <a href="#shop?wishlist=true" id="wishlist-btn" class="nav-icon-btn" aria-label="Wishlist">
+          <i data-lucide="heart"></i>
+          <span class="badge" id="wishlist-count">0</span>
+        </a>
+
+        <!-- Shopping Cart toggle -->
+        <button id="cart-toggle-btn" class="nav-icon-btn" aria-label="Toggle Cart">
+          <i data-lucide="shopping-bag"></i>
+          <span class="badge" id="cart-count">0</span>
+        </button>
+
+        <!-- User Profile (leads to Orders/Checkout for profile demo) -->
+        <a href="#orders" class="nav-icon-btn" aria-label="User Profile">
+          <i data-lucide="user"></i>
+        </a>
+
+        <!-- Theme Toggle (Dark/Light mode) -->
+        <button id="theme-toggle-btn" class="nav-icon-btn theme-toggle" aria-label="Toggle Theme">
+          <i data-lucide="sun" class="sun-icon"></i>
+          <i data-lucide="moon" class="moon-icon"></i>
+        </button>
+
+        <!-- Mobile Menu Toggle Button -->
+        <button id="mobile-menu-btn" class="nav-icon-btn mobile-menu-btn" aria-label="Toggle Menu">
+          <i data-lucide="menu" class="menu-open-icon"></i>
+          <i data-lucide="x" class="menu-close-icon hidden"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Menu -->
+  <div id="mobile-drawer" class="mobile-drawer">
+    <nav class="mobile-nav">
+      <ul>
+        <li><a href="#home" class="mobile-nav-link active">Home</a></li>
+        <li><a href="#shop" class="mobile-nav-link">Products</a></li>
+        <li><a href="#orders" class="mobile-nav-link">Orders</a></li>
+        <li><a href="#about" class="mobile-nav-link">About Us</a></li>
+        <li><a href="#contact" class="mobile-nav-link">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <!-- Search Panel Overlay (Appears when search icon clicked) -->
+  <div id="search-panel" class="search-panel">
+    <div class="search-panel-container">
+      <div class="search-input-wrapper">
+        <i data-lucide="search" class="search-icon-inside"></i>
+        <input type="text" id="global-search-input" placeholder="Search our luxury collection..." autocomplete="off">
+        <button id="search-close-btn" class="search-close-btn"><i data-lucide="x"></i></button>
+      </div>
+      <div id="search-suggestions" class="search-suggestions hidden">
+        <!-- Filled dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Shopping Cart Drawer (Slides in from the right) -->
+  <div id="cart-drawer-overlay" class="drawer-overlay"></div>
+  <div id="cart-drawer" class="cart-drawer">
+    <div class="drawer-header">
+      <h3>Shopping Bag (<span id="drawer-cart-total-qty">0</span>)</h3>
+      <button id="cart-drawer-close" class="close-btn"><i data-lucide="x"></i></button>
+    </div>
+    
+    <div id="drawer-cart-items" class="drawer-cart-items">
+      <!-- Dynamically filled with cart items -->
+      <div class="empty-cart-message">
+        <i data-lucide="shopping-bag"></i>
+        <p>Your shopping bag is empty</p>
+        <a href="#shop" class="btn btn-primary" onclick="document.getElementById('cart-drawer-close').click()">Shop Our Heels</a>
+      </div>
+    </div>
+    
+    <div id="drawer-cart-summary" class="drawer-cart-summary hidden">
+      <div class="summary-row">
+        <span>Subtotal</span>
+        <span id="drawer-subtotal-val">$0.00</span>
+      </div>
+      <p class="shipping-info">Shipping and taxes calculated at checkout.</p>
+      <div class="drawer-actions">
+        <a href="#orders" class="btn btn-primary btn-block" id="drawer-checkout-btn">Proceed to Checkout</a>
+        <button class="btn btn-secondary btn-block" id="drawer-continue-shopping">Continue Shopping</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main View Render Target -->
+  <main id="app-view" class="app-view">
+    <!-- Dynamic page content injected here by router/ui.js -->
+  </main>
+
+  <!-- Luxury Footer -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <h2 class="footer-logo">LAVÉLORA</h2>
+        <p class="footer-tagline">"Luxury in Every Step."</p>
+        <p class="footer-desc">Handcrafted luxury heels designed for women who embrace elegance, confidence, and timeless beauty.</p>
+        <div class="social-icons">
+          <a href="https://instagram.com" target="_blank" aria-label="Instagram"><i data-lucide="instagram"></i></a>
+          <a href="https://facebook.com" target="_blank" aria-label="Facebook"><i data-lucide="facebook"></i></a>
+          <a href="https://pinterest.com" target="_blank" aria-label="Pinterest"><i data-lucide="pinterest"></i></a>
+          <a href="https://twitter.com" target="_blank" aria-label="X"><i data-lucide="twitter"></i></a>
+          <a href="https://youtube.com" target="_blank" aria-label="YouTube"><i data-lucide="youtube"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-links-group">
+        <div class="footer-links-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#shop">Products</a></li>
+            <li><a href="#orders">Orders / Checkout</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links-col">
+          <h4>Customer Care</h4>
+          <ul>
+            <li><a href="#contact">Contact Support</a></li>
+            <li><a href="#about">Shipping Policy</a></li>
+            <li><a href="#about">Returns & Refunds</a></li>
+            <li><a href="#about">Privacy Policy</a></li>
+            <li><a href="#about">Terms & Conditions</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-newsletter">
+          <h4>Stay Inspired</h4>
+          <p>Join our exclusive luxury fashion community and receive early access to new collections.</p>
+          <form id="footer-newsletter-form" class="footer-newsletter-form">
+            <input type="email" placeholder="Your email address" required aria-label="Newsletter email">
+            <button type="submit" class="btn-subscribe">Subscribe</button>
+          </form>
+        </div>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <p>&copy; 2026 LAVÉLORA. All Rights Reserved. Crafted with passion and Italian excellence.</p>
+    </div>
+  </footer>
+
+  <!-- Quick View Modal (Reused across product pages) -->
+  <div id="quickview-modal" class="modal">
+    <div class="modal-overlay" id="quickview-overlay"></div>
+    <div class="modal-content">
+      <button class="modal-close" id="quickview-close"><i data-lucide="x"></i></button>
+      <div class="modal-body" id="quickview-body">
+        <!-- Dynamically injected product overview -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Scripts -->
+  <!-- Loaded in order: static products, app state, rendering logic, router, and application boot -->
+  <script src="js/products.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/router.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
